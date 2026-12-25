@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#102b3a"><title>无尽之海：世界尽头</title>
+<style>
+:root{--bg:#0d202b;--panel:#173746;--panel2:#204657;--line:#376071;--ink:#f3f2e8;--muted:#b5c7c8;--gold:#f0c879;--sea:#72c9c7;--good:#9bd4a6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#387184 0,#153748 42%,#0b1c27 100%);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif;min-height:100vh}
+button,input{font:inherit}button{color:var(--ink);background:#285568;border:1px solid #4c7a8a;border-radius:12px;padding:11px 13px;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:var(--gold);color:#26333a;border:0;font-weight:800}button:disabled{opacity:.38;cursor:not-allowed}
+header{max-width:760px;margin:auto;padding:16px 17px 10px;display:flex;justify-content:space-between;align-items:center}.logo{font:24px Georgia,serif;letter-spacing:1px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--sea)}.wrap{max-width:760px;margin:auto;padding:0 13px 34px}
+.banner{height:190px;border:1px solid #548291;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(180deg,#80b9bd 0%,#5a9eaa 40%,#246477 41%,#16475b 70%,#0c2939 100%);box-shadow:0 12px 35px #06141b88}
+.sun{position:absolute;right:17%;top:22px;width:65px;height:65px;border-radius:50%;background:#ffe2a2;box-shadow:0 0 45px #ffe2a277}
+.island{position:absolute;bottom:65px;left:12%;width:170px;height:72px;background:#244c48;border-radius:50% 50% 20% 20%;transform:rotate(-5deg);box-shadow:75px 20px 0 -12px #315a4c}
+.island:before{content:"";position:absolute;left:45px;top:-38px;border-left:35px solid transparent;border-right:35px solid transparent;border-bottom:58px solid #3d6955}
+.sail{position:absolute;right:15%;bottom:28px;width:85px;height:70px;border-bottom:5px solid #e9d7b0}
+.sail:before{content:"";position:absolute;left:38px;bottom:3px;height:84px;width:3px;background:#e9d7b0}
+.sail:after{content:"";position:absolute;left:-3px;bottom:13px;border-left:38px solid transparent;border-right:0 solid transparent;border-bottom:58px solid #f4e5c5;filter:drop-shadow(1px 2px 2px #123)}
+.bannerTitle{position:absolute;left:17px;bottom:12px;text-shadow:0 2px 5px #102b3a}.bannerTitle strong{font:26px Georgia,serif;letter-spacing:2px}.bannerTitle small{display:block;color:#d8e9e7;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.stat{background:#173746cc;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:16px;color:var(--gold)}
+.panel{background:linear-gradient(145deg,#1a3b4a,#132d3a);border:1px solid var(--line);border-radius:16px;padding:14px;margin:11px 0;box-shadow:0 8px 25px #06141b44}.panel h2{font-size:17px;margin:0 0 8px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.actions button{text-align:left;min-height:62px}.actions button span{display:block;color:#c3d4d4;font-size:11px}.wide{width:100%}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.tabs button{padding:9px 3px;font-size:12px}.tabs button.active{background:var(--gold);color:#1c3038;border-color:var(--gold);font-weight:800}.log{max-height:210px;overflow:auto}.entry{padding:8px 0;border-bottom:1px solid #ffffff13;font-size:13px}.entry:last-child{border:0}.islandCard{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff17}.islandIcon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#2a5964;font-size:25px;flex:none}.islandCard p{margin:2px 0;font-size:12px;color:var(--muted)}.pill{font-size:10px;border:1px solid #648a8e;border-radius:20px;padding:2px 7px;color:#b8d6ce}.crew{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff17}.meter{height:7px;background:#0b202b;border-radius:9px;overflow:hidden;margin-top:5px}.meter i{display:block;height:100%;background:var(--sea);border-radius:9px}.modal{position:fixed;inset:0;background:#06131bd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.modalbox{max-width:480px;width:100%;background:#173746;border:1px solid #5c8992;border-radius:18px;padding:19px;box-shadow:0 20px 70px #0009}.modalbox h2{margin:0 0 8px}.choices{display:grid;gap:8px;margin-top:14px}.choices button{text-align:left}.notice{color:var(--good);font-size:12px;margin-top:7px}.footer{text-align:center;color:#89a5aa;font-size:11px;padding:10px}
+</style></head>
+<body>
+<header><div><div class="eyebrow">AN ORIGINAL OCEAN ADVENTURE</div><div class="logo">无尽之海</div></div><button class="ghost" onclick="save(true)">保存航海日志</button></header>
+<div class="wrap">
+<section class="banner"><div class="sun"></div><div class="island"></div><div class="sail"></div><div class="bannerTitle"><strong>世界尽头</strong><small>风会记住每一位航海家</small></div></section>
+<div class="stats" id="stats"></div>
+<div class="tabs" id="tabs"></div>
+<main id="screen"></main>
+<div class="panel"><div class="row"><h2>📜 航海日志</h2><span class="tiny" id="dayLabel"></span></div><div class="log" id="log"></div></div>
+<div class="footer">你的航程由你决定 · 自动保存在本设备浏览器</div>
+</div>
+<div class="modal" id="modal"><div class="modalbox"><h2 id="mt"></h2><div id="mb" class="muted"></div><div class="choices" id="mc"></div></div></div>
+<script>
+const fresh=()=>({name:"",day:1,place:"起航港",gold:1200,stamina:100,rep:0,level:1,xp:0,ship:55,food:5,wood:3,crew:[],visited:["起航港"],flags:[],ach:[],log:["你在起航港醒来。海风带着远方的气息，你的冒险从今天开始。"],ending:"",lastTick:Date.now(),tab:"home",eventCount:0});
+let g=JSON.parse(localStorage.getItem("endlessSeaSave")||"null")||fresh();
+const islands=[
+{name:"起航港",icon:"⚓",desc:"热闹的海港，商人、旅客与梦想家在这里相遇。",risk:"安全",cost:0,story:"港口酒馆里，老水手说北方海域最近出现了会发光的鲸群。"},
+{name:"翡翠群岛",icon:"🌴",desc:"温暖的群岛与古老遗迹，盛产香料和稀有木材。",risk:"低",cost:80,story:"岛上的孩子送给你一枚海玻璃，说它能带来好天气。"},
+{name:"浮云高原",icon:"☁️",desc:"被上升海流托起的天空岛，云瀑从岛边倾泻而下。",risk:"中",cost:160,story:"云层间有一座废弃灯塔，灯光却每晚准时亮起。"},
+{name:"赤砂自由城",icon:"🏜️",desc:"沙海商路交汇的自由港，佣兵与商队络绎不绝。",risk:"中",cost:140,story:"一位地图商人声称手里有世界地图缺失的一角。"},
+{name:"月潮森林",icon:"🌙",desc:"潮汐会穿过森林，夜晚的树叶泛着银蓝色微光。",risk:"高",cost:240,story:"森林深处的古树记得每一个曾在此许愿的人。"},
+{name:"巨鲸之脊",icon:"🐋",desc:"传说巨大的海兽会在这里托起整座小岛。",risk:"高",cost:320,story:"海面忽然隆起，远处传来悠长而温柔的鲸歌。"}
+];
+const people=[
+{name:"米娅",job:"港口医生",person:"温柔、细心，喜欢帮助别人",like:"药草与故事",aff:0,desc:"她总会为受伤的旅人留一盏灯。"},
+{name:"洛克",job:"船匠",person:"直爽、认真，有点固执",like:"好木材与精巧机械",aff:0,desc:"他相信一艘好船也有自己的灵魂。"},
+{name:"塞恩",job:"地图商人",person:"健谈、机敏，热爱冒险",like:"地图与奇闻",aff:0,desc:"他去过很多地方，却从不说自己最想去哪。"},
+{name:"露露",job:"见习厨师",person:"活泼、好奇，偶尔冒失",like:"新食材与甜点",aff:0,desc:"她梦想做出能让全世界开心的料理。"}
+];
+if(!g.name) showStart();
+const $=id=>document.getElementById(id);
+function save(show=false){localStorage.setItem("endlessSeaSave",JSON.stringify(g));if(show)toast("航海日志已保存到本设备！")}
+function toast(s){openModal("航海日志",s,[["继续航行",closeModal]])}
+function openModal(t,b,opts){$("mt").textContent=t;$("mb").textContent=b;$("mc").innerHTML="";opts.forEach(([label,fn])=>{let x=document.createElement("button");x.textContent=label;x.onclick=fn;$("mc").appendChild(x)});$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+function showStart(){openModal("新的航海家","世界很大，故事还没有写下。先告诉大家你的名字吧。",[["以「星野」之名起航",()=>start("星野")],["以「阿澈」之名起航",()=>start("阿澈")],["以「旅人」之名起航",()=>start("旅人")]]);let inp=document.createElement("input");inp.placeholder="也可以输入自己的名字";inp.maxLength=10;inp.style.cssText="width:100%;padding:12px;border-radius:10px;margin-top:12px;background:#0e2935;color:white;border:1px solid #557985";$("mb").appendChild(inp);$("mc").prepend(Object.assign(document.createElement("button"),{textContent:"使用这个名字",onclick:()=>start(inp.value.trim()||"旅人")}))}
+function start(n){g=fresh();g.name=n;g.log=[`船长${n}，欢迎来到无尽之海。你的第一艘船「晨星号」已经准备好。`];closeModal();render()}
+function log(s){g.log.unshift(`第${g.day}日 · ${s}`);g.log=g.log.slice(0,35)}
+function gainXP(n){g.xp+=n;while(g.xp>=g.level*100){g.xp-=g.level*100;g.level++;log(`你的航海等级提升至 ${g.level} 级！`)}}
+function spendStamina(n){if(g.stamina<n){toast("体力不足。休息一下，明天再出发吧。");return false}g.stamina-=n;return true}
+function nextDay(){g.day++;g.stamina=100;g.food=Math.max(0,g.food-1);if(g.food===0)log("储备食物已经用完，记得补充补给。");g.gold+=Math.max(0,g.crew.length*8);log("新的一天开始了。船员们完成了日常工作。");randomEvent();render();save()}
+function randomEvent(){let r=Math.random();g.eventCount++;if(r<.22){let n=20+Math.floor(Math.random()*80);g.gold+=n;log(`海鸟带来一张漂流商会的优惠券，你转手获得 ${n} 金币。`)}else if(r<.43){g.stamina=Math.min(100,g.stamina+20);log("海风清爽，你在甲板上休息了一会儿，体力恢复了。")}else if(r<.62){g.wood++;log("船员在海边捡到一块结实的浮木，木材 +1。")}else if(r<.8){let p=people[Math.floor(Math.random()*people.length)];p.aff++;log(`${p.name}想起你上次的帮助，主动与你分享了一件小事。好感度提升。`)}else{log("今晚星空格外清晰。你在航海图上发现一条此前没注意到的浅蓝色航线。");if(!g.flags.includes("星海航线"))g.flags.push("星海航线")}}
+function travel(name){let i=islands.find(x=>x.name===name);if(!i)return;if(g.gold<i.cost){toast("金币不够支付航行补给。");return}if(!spendStamina(20))return;g.gold-=i.cost;g.place=name;if(!g.visited.includes(name)){g.visited.push(name);gainXP(35);log(`你首次抵达${name}！发现新海域，航海经验 +35。`)}else log(`你再次回到${name}。熟悉的海风迎面吹来。`);render();openModal(`抵达${name}`,i.story,[["去探索",()=>{closeModal();explore()}],["先逛逛港口",()=>{closeModal();render()}]])}
+function explore(){if(!spendStamina(15))return;let r=Math.random();if(r<.28){let n=60+Math.floor(Math.random()*100);g.gold+=n;log(`你发现一处被海浪冲开的旧货箱，获得 ${n} 金币。`);openModal("意外收获","箱子里有几枚古老金币，还有一张画着星星的纸片。",[["收进背包",()=>{closeModal();render()}]])}else if(r<.52){g.wood+=2;log("你收集到适合修船的木材，木材 +2。");openModal("资源采集","你找到了一片适合采集的林地。",[["返回",()=>{closeModal();render()}]])}else if(r<.76){let p=people[Math.floor(Math.random()*people.length)];p.aff+=2;log(`你在旅途中遇见${p.name}，一起度过了愉快的时光。`);openModal("旅途相逢",`${p.name}和你聊了很久。关系变得更亲近了。`,[["道别",()=>{closeModal();render()}]])}else{g.rep+=2;gainXP(20);log("你帮助当地居民解决了一个小麻烦，声望 +2，经验 +20。");openModal("热心的冒险家","居民们记住了你的善意。",[["继续",()=>{closeModal();render()}]])}render();save()}
+function talk(i){let p=people[i];openModal(`与${p.name}交谈`,`${p.job} · ${p.person}。${p.desc} 喜欢：${p.like}。当前好感：${p.aff}`,[["聊聊近况（消耗5体力）",()=>{if(spendStamina(5)){p.aff++;log(`你和${p.name}聊了聊，关系更亲近了。`);closeModal();render()}}],["送一份礼物（30金币）",()=>{if(g.gold>=30){g.gold-=30;p.aff+=3;log(`你送给${p.name}一份小礼物，好感大幅提升。`);closeModal();render()}else toast("金币不足。")}],["暂时告别",closeModal]])}
+function recruit(){let names=["米娅","洛克","塞恩","露露"];let next=people.find(p=>!g.crew.includes(p.name));if(!next){toast("你认识的伙伴都已经加入船队啦！");return}if(next.aff<2){toast(`想邀请${next.name}上船，先多和TA交流几次吧。好感度需要达到 2。`);return}g.crew.push(next.name);log(`${next.name}答应加入你的船队！`);gainXP(25);render()}
+function upgrade(){if(g.wood<2||g.gold<100){toast("升级船只需要 100 金币和 2 木材。");return}g.gold-=100;g.wood-=2;g.ship=Math.min(100,g.ship+15);log("你加固了船体，船只状态提升。");render()}
+function achievement(){let list=[["初次扬帆","开始你的第一次航行",g.visited.length>=2],["海图收藏家","探索三个不同地点",g.visited.length>=3],["广结良缘","邀请一位伙伴上船",g.crew.length>=1],["小有名气","获得10点声望",g.rep>=10],["等级进阶","达到3级航海家",g.level>=3]];return list}
+function render(){if(!g.name)return;$("stats").innerHTML=[["金币",g.gold+"🪙"],["体力",g.stamina+"/100"],["航海等级",g.level],["声望",g.rep]].map(x=>`<div class="stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");$("dayLabel").textContent=`第 ${g.day} 天 · ${g.place}`;$("log").innerHTML=g.log.map(x=>`<div class="entry">${x}</div>`).join("");let tabs=[["home","航海总览"],["map","世界地图"],["people","伙伴"],["me","个人档案"]];$("tabs").innerHTML=tabs.map(([k,v])=>`<button class="${g.tab===k?"active":""}" onclick="g.tab='${k}';render()">${v}</button>`).join("");let s="";
+if(g.tab==="home")s=`<div class="panel"><div class="row"><div><div class="eyebrow">CAPTAIN'S JOURNAL</div><h2>欢迎回来，船长${g.name}</h2></div><span class="pill">第 ${g.day} 天</span></div><p class="muted">今天的海面很平静。远方有新的岛屿，也有等待相遇的人。</p><div class="actions"><button onclick="explore()">🧭 自由探索<span>寻找宝物、事件与新朋友 · 15体力</span></button><button onclick="nextDay()">🌅 休息到明天<span>恢复体力，推进世界时间</span></button><button onclick="travelPrompt()">⛵ 选择航线<span>驶向未知海域 · 20体力</span></button><button onclick="openModal('船只整备','船体状态：'+g.ship+'%。升级需要100金币和2木材。',[['升级船只',()=>{closeModal();upgrade()}],['稍后再说',closeModal]])">🛠️ 船只整备<span>船体 ${g.ship}% · 木材 ${g.wood}</span></button></div></div><div class="panel"><h2>🌤️ 今日世界动态</h2><p class="muted">${["港口商会正在举办集市，稀奇货物比平时更多。","远方海域的风向改变了，老船长建议多留意天气。","几位旅行者在酒馆分享各自家乡的故事。","海鸟成群掠过海面，似乎有船队正在靠近。"][g.day%4]}</p></div>`;
+if(g.tab==="map")s=`<div class="panel"><h2>🗺️ 已知海域</h2><p class="muted">航行会消耗体力与补给金币。首次抵达新地点可获得经验。</p>${islands.map(i=>`<div class="islandCard"><div class="islandIcon">${i.icon}</div><div style="flex:1"><div class="row"><b>${i.name}</b><span class="pill">${i.risk}风险</span></div><p>${i.desc}</p><div class="tiny">航行补给：${i.cost}金币 ${g.visited.includes(i.name)?"· 已探索":"· 未探索"}</div></div><button onclick="travel('${i.name}')" ${g.place===i.name?"disabled":""}>${g.place===i.name?"所在":"前往"}</button></div>`).join("")}</div>`;
+if(g.tab==="people")s=`<div class="panel"><h2>🤝 旅途中的伙伴</h2><p class="muted">每个人都有自己的性格、喜好与故事。多交流，建立信任，也许会邀请他们加入船队。</p>${people.map((p,i)=>`<div class="crew"><div style="flex:1"><b>${p.name}</b> <span class="tiny">· ${p.job}</span><div class="tiny">${p.person}</div><div class="meter"><i style="width:${Math.min(100,p.aff*12+8)}%"></i></div><div class="tiny">好感度 ${p.aff} ${g.crew.includes(p.name)?"· 船员":""}</div></div><button onclick="talk(${i})">交谈</button></div>`).join("")}<button class="primary wide" style="margin-top:12px" onclick="recruit()">邀请合适的伙伴加入船队</button><p class="tiny">加入条件：好感度达到 2。船员每天会带来少量收入。</p></div>`;
+if(g.tab==="me")s=`<div class="panel"><h2>📖 航海家档案</h2><p>姓名：${g.name}</p><p>航海等级：${g.level}　经验：${g.xp}/${g.level*100}</p><p>探索地点：${g.visited.length}　船员：${g.crew.length}　声望：${g.rep}</p><p>船只状态：${g.ship}%</p><h2>🏅 成就</h2>${achievement().map(a=>`<div class="crew"><div><b>${a[0]}</b><div class="tiny">${a[1]}</div></div><span class="pill">${a[2]?"已达成":"未解锁"}</span></div>`).join("")}<button class="wide" style="margin-top:12px" onclick="save(true)">保存当前进度</button><button class="wide ghost" style="margin-top:8px" onclick="if(confirm('确定重开航程？当前存档将被覆盖。')){localStorage.removeItem('endlessSeaSave');g=fresh();showStart()}">重新开始</button></div>`;
+$("screen").innerHTML=s;save()}
+function travelPrompt(){g.tab="map";render()}
+render();
+</script></body></html>
