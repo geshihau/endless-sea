@@ -47,8 +47,8 @@ const people=[
 {name:"塞恩",job:"地图商人",person:"健谈、机敏，热爱冒险",like:"地图与奇闻",aff:0,desc:"他去过很多地方，却从不说自己最想去哪。"},
 {name:"露露",job:"见习厨师",person:"活泼、好奇，偶尔冒失",like:"新食材与甜点",aff:0,desc:"她梦想做出能让全世界开心的料理。"}
 ];
-if(!g.name) showStart();
 const $=id=>document.getElementById(id);
+if(!g.name) showStart();
 function save(show=false){localStorage.setItem("endlessSeaSave",JSON.stringify(g));if(show)toast("航海日志已保存到本设备！")}
 function toast(s){openModal("航海日志",s,[["继续航行",closeModal]])}
 function openModal(t,b,opts){$("mt").textContent=t;$("mb").textContent=b;$("mc").innerHTML="";opts.forEach(([label,fn])=>{let x=document.createElement("button");x.textContent=label;x.onclick=fn;$("mc").appendChild(x)});$("modal").classList.add("show")}
